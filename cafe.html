@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodom Coffee demo</title>
+<meta name="claude:search" content="A demo website for a made-up café called Bodom Coffee, in English, Russian and Uzbek. Visitors browse a menu of coffee, tea and pastries, add items to an order, choose a pickup time and see the order arrive as a Telegram message to the owner. Espresso brown and almond-blossom pink design with a drawn coffee cup and blossom branch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Design: espresso brown + almond-blossom pink + one saffron accent. */
+:root{color-scheme:light dark;--bg:light-dark(#fbeef0,#1e130d);--card:light-dark(#ffffff,#2b1c14);--ink:light-dark(#2b1a12,#f7e9e2);--soft:light-dark(#6e5246,#c9aea2);--line:light-dark(#efd3d9,#41291d);--esp:#2b1a12;--pink:#f6d5dc;--acc:#f2a516}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:20px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#2b1a12;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo-bar{background:var(--acc);color:#2b1a12;font-size:14px;font-weight:500;text-align:center;padding:8px 16px}
+.demo-bar a{color:inherit;font-weight:700}
+nav{background:var(--esp);color:var(--pink);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.logo{display:inline-flex;align-items:center;gap:8px;font:24px "DM Serif Display",serif;color:#fff;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+nav .links a{color:var(--pink);text-decoration:none;font-weight:500}
+.langs{display:inline-flex;border:1.5px solid var(--pink);border-radius:999px;overflow:hidden}
+.langs button{min-height:36px;min-width:44px;border:0;background:transparent;color:var(--pink);font-weight:700;font-size:14px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--pink);color:var(--esp)}
+.cart-link{position:relative}
+.cart-link b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#2b1a12;font-size:12px;margin-left:4px}
+</style>
+<div class="demo-bar"><span data-t="demoBar">Demo website for a made-up café, built by</span> <a href="https://sparkwrightweb.github.io">Sparkwright</a></div>
+<nav>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 6 9 13 6 20-2 4-10 4-12 0-3-7-1-14 6-20z" fill="#c98a5a"/><path d="M16 7c-1 6-1 12 0 18" stroke="#8a5530" stroke-width="1.6" fill="none"/></svg>Bodom Coffee</a>
+  <div class="links">
+    <a href="#menu" data-t="navMenu">Menu</a>
+    <a href="#visit" data-t="navVisit">Visit</a>
+    <a class="cart-link" href="#order"><span data-t="navOrder">Your order</span><b id="count">0</b></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button id="l-en" data-l="en" aria-pressed="true">EN</button>
+      <button id="l-ru" data-l="ru" aria-pressed="false">RU</button>
+      <button id="l-uz" data-l="uz" aria-pressed="false">UZ</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--esp);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);color:#fff}
+.hero p{font-size:18px;color:var(--pink);max-width:30em;margin:18px 0 26px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{width:100%;height:auto;display:block}
+.open{display:inline-block;margin-top:22px;font-size:14px;color:var(--pink)}
+.open b{color:var(--acc)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px;margin:0 auto}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Fresh coffee, ready when you arrive</h1>
+      <p data-t="lead">Order from your phone, pick a time, and skip the queue. Our house almond latte is made with almonds roasted every morning.</p>
+      <div class="acts">
+        <a class="btn" href="#menu" data-t="ctaOrder">Order ahead</a>
+        <a class="btn ghost" href="#visit" data-t="ctaVisit">Opening hours</a>
+      </div>
+      <div class="open" data-t="hoursLine">Open every day: weekdays 8:00 to 22:00, weekends 9:00 to 23:00</div>
+    </div>
+    <svg viewBox="0 0 520 440" role="img" aria-label="A cup of coffee with steam under a flowering almond branch">
+      <defs>
+        <linearGradient id="cup" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9d6cf"/></linearGradient>
+        <linearGradient id="cof" x1="0" x2="1"><stop offset="0" stop-color="#7a4a2c"/><stop offset="1" stop-color="#4a2a17"/></linearGradient>
+      </defs>
+      <circle cx="270" cy="230" r="190" fill="#3a2419"/>
+      <circle cx="270" cy="230" r="140" fill="#462c1f"/>
+      <!-- branch -->
+      <path d="M20 70 C140 40 250 80 340 50 S470 20 510 40" stroke="#5a3624" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M170 58 C190 90 215 100 240 98" stroke="#5a3624" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M390 38 C400 70 420 84 446 86" stroke="#5a3624" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <defs>
+      <g id="fl">
+        <circle cx="0" cy="-11" r="10" fill="#fbe4ea"/><circle cx="10.5" cy="-3.4" r="10" fill="#f6d5dc"/><circle cx="6.5" cy="9" r="10" fill="#fbe4ea"/><circle cx="-6.5" cy="9" r="10" fill="#f6d5dc"/><circle cx="-10.5" cy="-3.4" r="10" fill="#fbe4ea"/><circle r="5" fill="#d9677f"/>
+      </g>
+      </defs>
+      <use href="#fl" x="80" y="52"/><use href="#fl" x="244" y="98"/><use href="#fl" x="300" y="66" transform="scale(1)"/><use href="#fl" x="448" y="88"/><use href="#fl" x="470" y="30"/><use href="#fl" x="130" y="40"/>
+      <ellipse cx="200" cy="74" rx="9" ry="5" fill="#8fb08a" transform="rotate(-30 200 74)"/><ellipse cx="370" cy="48" rx="10" ry="5" fill="#8fb08a" transform="rotate(25 370 48)"/>
+      <!-- steam -->
+      <path d="M230 250 c-18 -30 18 -40 0 -72" stroke="#f6d5dc" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M270 246 c-18 -30 18 -44 0 -80" stroke="#f6d5dc" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M310 250 c-18 -30 18 -40 0 -70" stroke="#f6d5dc" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <!-- saucer + cup -->
+      <ellipse cx="270" cy="398" rx="170" ry="26" fill="#1b0f09" opacity=".5"/>
+      <ellipse cx="270" cy="380" rx="160" ry="30" fill="url(#cup)"/>
+      <ellipse cx="270" cy="374" rx="110" ry="16" fill="#d9c3ba"/>
+      <path d="M400 300 c50 -6 56 56 4 62" stroke="#efe1db" stroke-width="16" fill="none"/>
+      <path d="M150 272 h240 c0 70 -40 104 -120 104 s-120 -34 -120 -104z" fill="url(#cup)"/>
+      <ellipse cx="270" cy="272" rx="120" ry="22" fill="#f4e7e2"/>
+      <ellipse cx="270" cy="274" rx="106" ry="16" fill="url(#cof)"/>
+      <path d="M262 266 c-14 -10 -4 -22 8 -12 c12 -10 22 2 8 12 l-8 8z" fill="#e8c9a6" opacity=".9"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.item{background:var(--card);border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.item h3{font-size:22px}
+.item p{margin:0;color:var(--soft);font-size:15px;grid-column:1}
+.item .pr{grid-column:1;font-weight:700;margin-top:8px}
+.item .star{display:inline-block;margin-left:6px;font:700 12px Manrope,sans-serif;background:var(--acc);color:#2b1a12;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.qty{grid-column:2;grid-row:1/span 3;align-self:center;display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:0;background:var(--esp);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+:root[data-theme=dark] .qty button{background:var(--pink);color:var(--esp)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qty button{background:var(--pink);color:var(--esp)}}
+.qty button.minus{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+</style>
+<section class="band" id="menu">
+  <div class="wrap">
+    <h2 data-t="menuH">Menu</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="items" id="items"></div>
+    <p class="note" data-t="menuNote">Sample menu and prices for this demo.</p>
+  </div>
+</section>
+
+<style>
+#order{background:var(--esp);color:#fff}
+#order h2{color:#fff}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.panel{background:#3a2419;border-radius:20px;padding:20px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #553728}
+.total{display:flex;justify-content:space-between;font:28px "DM Serif Display",serif;margin-top:14px}
+.empty{color:var(--pink);margin:0}
+form{display:grid;gap:14px;margin-top:18px}
+label{display:grid;gap:6px;font-weight:500;color:var(--pink)}
+input,select,textarea{min-height:44px;border-radius:12px;border:1.5px solid #6b4a39;background:#2b1a12;color:#fff;padding:10px 12px;font-size:16px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.err{color:#ffb38a;font-weight:500;margin:0;min-height:1.2em}
+.tg{background:#17212b;border-radius:28px;padding:10px;max-width:380px;margin:0 auto;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
+.tg-top{display:flex;align-items:center;gap:10px;color:#fff;padding:8px 10px 12px}
+.tg-top i{width:36px;height:36px;border-radius:50%;background:#c98a5a;display:grid;place-items:center;font-style:normal;font-weight:700}
+.tg-top small{display:block;color:#7f91a4;font-size:12px}
+.tg-body{background:#0e1621;border-radius:20px;padding:14px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.msg{background:#182533;color:#e9eef3;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;white-space:pre-line;max-width:92%}
+.msg b{color:#64b5ef}
+.tg-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:92%}
+.tg-btns span{background:#2b5278;color:#fff;text-align:center;border-radius:8px;padding:8px;font-size:13px;font-weight:700}
+.wait{color:#7f91a4;text-align:center;font-size:14px;margin:auto 0}
+.ok{background:var(--acc);color:#2b1a12;border-radius:14px;padding:12px 14px;font-weight:700;margin-top:14px}
+@media(max-width:820px){.ord{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="order">
+  <div class="wrap ord">
+    <div>
+      <h2 data-t="orderH">Your order</h2>
+      <div class="panel">
+        <ul class="lines" id="lines"></ul>
+        <p class="empty" id="empty" data-t="empty">Nothing yet. Tap + on the menu to add something.</p>
+        <div class="total"><span data-t="total">Total</span><span id="sum">0</span></div>
+        <form id="form" novalidate>
+          <label><span data-t="fName">Your name</span><input id="name" autocomplete="given-name"></label>
+          <label><span data-t="fPhone">Phone</span><input id="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+          <label><span data-t="fTime">Pickup time</span><select id="time"></select></label>
+          <label><span data-t="fNote">Note for the barista (optional)</span><textarea id="note"></textarea></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit" data-t="send">Send order</button>
+        </form>
+        <div class="ok" id="ok" hidden></div>
+      </div>
+    </div>
+    <div>
+      <div class="tg" aria-live="polite">
+        <div class="tg-top"><i>B</i><div><span>Bodom Coffee orders</span><small data-t="tgSub">bot · what the owner sees</small></div></div>
+        <div class="tg-body" id="tg"><p class="wait" data-t="tgWait">Send an order and it appears here, the way it arrives in the owner's Telegram.</p></div>
+      </div>
+      <p class="note" style="color:var(--pink);text-align:center" data-t="tgNote">Demo: on a real café site, a Telegram bot delivers this message to the owner's phone.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.hours{background:var(--card);border-radius:18px;padding:8px 20px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours div:last-child{border:0}
+.hours .today{font-weight:700}
+.hours .today span:first-child::after{content:" ●";color:var(--acc)}
+.addr{font:28px/1.15 "DM Serif Display",serif;margin:0 0 10px}
+.visit p{margin:0 0 12px;color:var(--soft)}
+@media(max-width:760px){.visit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="visit">
+  <div class="wrap visit">
+    <div>
+      <h2 data-t="visitH">Visit us</h2>
+      <p class="addr" data-t="addr">12 Almond Street, Tashkent</p>
+      <p data-t="addrNote">Five minutes' walk from the metro. Free wifi, sockets at every table.</p>
+      <p class="note" data-t="addrDemo">Sample address for this demo. A real site shows the café's map here.</p>
+    </div>
+    <div class="hours" id="hours"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--esp);color:var(--pink);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--acc);font-weight:700}
+</style>
+<footer class="band" style="padding-block:22px">
+  <div class="wrap">
+    <span>Bodom Coffee · <span data-t="foot">a made-up café</span></span>
+    <span><span data-t="built">Website by</span> <a href="https://sparkwrightweb.github.io">Sparkwright</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const MENU = [
+    { cat: "coffee", id: "esp", p: 18000, n: { en: "Espresso", ru: "Эспрессо", uz: "Espresso" }, d: { en: "A short, strong single shot.", ru: "Короткий крепкий шот.", uz: "Qisqa va quyuq bir porsiya." } },
+    { cat: "coffee", id: "cap", p: 28000, n: { en: "Cappuccino", ru: "Капучино", uz: "Kapuchino" }, d: { en: "Espresso with thick milk foam.", ru: "Эспрессо с густой молочной пенкой.", uz: "Qalin sut koʻpikli espresso." } },
+    { cat: "coffee", id: "lat", p: 30000, n: { en: "Latte", ru: "Латте", uz: "Latte" }, d: { en: "Soft and milky, a big cup.", ru: "Мягкий, с большим количеством молока.", uz: "Sutli va yumshoq, katta stakan." } },
+    { cat: "coffee", id: "alm", p: 36000, star: 1, n: { en: "Almond latte", ru: "Миндальный латте", uz: "Bodomli latte" }, d: { en: "Our house almond syrup, made every morning.", ru: "Домашний миндальный сироп, готовим каждое утро.", uz: "Har tong tayyorlanadigan uy bodom siropi bilan." } },
+    { cat: "tea", id: "grn", p: 20000, n: { en: "Green tea pot", ru: "Чайник зелёного чая", uz: "Bir choynak koʻk choy" }, d: { en: "For two, with a bowl of dried apricots.", ru: "На двоих, с курагой.", uz: "Ikki kishilik, oʻrik qoqisi bilan." } },
+    { cat: "tea", id: "gin", p: 25000, n: { en: "Lemon and ginger tea", ru: "Чай с лимоном и имбирём", uz: "Limon va zanjabilli choy" }, d: { en: "Warming, with honey on the side.", ru: "Согревающий, мёд отдельно.", uz: "Isituvchi, asal alohida beriladi." } },
+    { cat: "bake", id: "cro", p: 22000, n: { en: "Butter croissant", ru: "Сливочный круассан", uz: "Sariyogʻli kruassan" }, d: { en: "Baked here at 7 every morning.", ru: "Печём здесь каждое утро в 7.", uz: "Har tong soat 7 da shu yerda pishiriladi." } },
+    { cat: "bake", id: "cak", p: 32000, star: 1, n: { en: "Almond cake", ru: "Миндальный торт", uz: "Bodomli tort" }, d: { en: "A slice of our honey and almond cake.", ru: "Кусочек медово-миндального торта.", uz: "Asal va bodomli tortimizdan bir boʻlak." } },
+    { cat: "bake", id: "som", p: 12000, n: { en: "Pumpkin somsa", ru: "Самса с тыквой", uz: "Qovoqli somsa" }, d: { en: "Flaky pastry, sweet pumpkin filling.", ru: "Слоёное тесто, сладкая тыква.", uz: "Qatlamali xamir, shirin qovoq." } }
+  ];
+
+  const T = {
+    en: { demoBar: "Demo website for a made-up café, built by", navMenu: "Menu", navVisit: "Visit", navOrder: "Your order",
+      h1: "Fresh coffee, ready when you arrive", lead: "Order from your phone, pick a time, and skip the queue. Our house almond latte is made with almonds roasted every morning.",
+      ctaOrder: "Order ahead", ctaVisit: "Opening hours", hoursLine: "Open every day: weekdays 8:00 to 22:00, weekends 9:00 to 23:00", wk: "8:00 to 22:00",
+      menuH: "Menu", menuNote: "Sample menu and prices for this demo.", cats: { coffee: "Coffee", tea: "Tea", bake: "Bakery" }, star: "House favourite",
+      add: "Add", remove: "Remove", orderH: "Your order", empty: "Nothing yet. Tap + on the menu to add something.", total: "Total",
+      fName: "Your name", fPhone: "Phone", fTime: "Pickup time", fNote: "Note for the barista (optional)", send: "Send order",
+      times: ["In 15 minutes", "In 30 minutes", "In 45 minutes", "In 1 hour"],
+      eCart: "Add something from the menu first.", eName: "Please write your name.", ePhone: "Please write a phone number so we can call if needed.",
+      tgSub: "bot · what the owner sees", tgWait: "Send an order and it appears here, the way it arrives in the owner's Telegram.",
+      tgNote: "Demo: on a real café site, a Telegram bot delivers this message to the owner's phone.",
+      tNew: "New order", tTotal: "Total", tPick: "Pickup", tName: "Name", tNote: "Note", tAcc: "Accept", tCall: "Call",
+      ok: n => `Thank you! Order ${n} is with the barista. In a real café you'd now get a confirmation message.`,
+      visitH: "Visit us", addr: "12 Almond Street, Tashkent", addrNote: "Five minutes' walk from the metro. Free wifi, sockets at every table.",
+      addrDemo: "Sample address for this demo. A real site shows the café's map here.",
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], weekend: "9:00 to 23:00",
+      foot: "a made-up café", built: "Website by", cur: "so'm" },
+    ru: { demoBar: "Демо-сайт вымышленного кафе. Сделано", navMenu: "Меню", navVisit: "Адрес", navOrder: "Ваш заказ",
+      h1: "Свежий кофе к вашему приходу", lead: "Закажите с телефона, выберите время и проходите без очереди. Наш фирменный миндальный латте готовим из миндаля, обжаренного утром.",
+      ctaOrder: "Заказать заранее", ctaVisit: "Часы работы", hoursLine: "Открыто каждый день: в будни с 8:00 до 22:00, в выходные с 9:00 до 23:00", wk: "с 8:00 до 22:00",
+      menuH: "Меню", menuNote: "Меню и цены в этом демо — примерные.", cats: { coffee: "Кофе", tea: "Чай", bake: "Выпечка" }, star: "Хит",
+      add: "Добавить", remove: "Убрать", orderH: "Ваш заказ", empty: "Пока пусто. Нажмите + в меню, чтобы добавить.", total: "Итого",
+      fName: "Ваше имя", fPhone: "Телефон", fTime: "Когда заберёте", fNote: "Комментарий бариста (необязательно)", send: "Отправить заказ",
+      times: ["Через 15 минут", "Через 30 минут", "Через 45 минут", "Через 1 час"],
+      eCart: "Сначала добавьте что-нибудь из меню.", eName: "Пожалуйста, напишите имя.", ePhone: "Пожалуйста, укажите телефон, чтобы мы могли позвонить.",
+      tgSub: "бот · так видит владелец", tgWait: "Отправьте заказ, и он появится здесь так, как приходит владельцу в Telegram.",
+      tgNote: "Демо: на настоящем сайте кафе это сообщение доставляет владельцу Telegram-бот.",
+      tNew: "Новый заказ", tTotal: "Итого", tPick: "Самовывоз", tName: "Имя", tNote: "Комментарий", tAcc: "Принять", tCall: "Позвонить",
+      ok: n => `Спасибо! Заказ ${n} передан бариста. В настоящем кафе вам сейчас пришло бы подтверждение.`,
+      visitH: "Как нас найти", addr: "Ташкент, Миндальная улица, 12", addrNote: "Пять минут пешком от метро. Бесплатный Wi-Fi и розетки у каждого стола.",
+      addrDemo: "Адрес в этом демо вымышленный. На настоящем сайте здесь будет карта кафе.",
+      days: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"], weekend: "с 9:00 до 23:00",
+      foot: "вымышленное кафе", built: "Сайт сделал", cur: "сум" },
+    uz: { demoBar: "Toʻqima kafe uchun namuna sayt. Muallif:", navMenu: "Menyu", navVisit: "Manzil", navOrder: "Buyurtmangiz",
+      h1: "Kelishingizga tayyor yangi qahva", lead: "Telefondan buyurtma bering, vaqtni tanlang va navbatsiz oling. Bodomli lattemiz har tong qovuriladigan bodomdan tayyorlanadi.",
+      ctaOrder: "Oldindan buyurtma", ctaVisit: "Ish vaqti", hoursLine: "Har kuni ochiq: ish kunlari 8:00 dan 22:00 gacha, dam olish kunlari 9:00 dan 23:00 gacha", wk: "8:00 dan 22:00 gacha",
+      menuH: "Menyu", menuNote: "Bu namunadagi menyu va narxlar taxminiy.", cats: { coffee: "Qahva", tea: "Choy", bake: "Pishiriqlar" }, star: "Eng sevimli",
+      add: "Qoʻshish", remove: "Olib tashlash", orderH: "Buyurtmangiz", empty: "Hozircha boʻsh. Qoʻshish uchun menyudagi + tugmasini bosing.", total: "Jami",
+      fName: "Ismingiz", fPhone: "Telefon", fTime: "Olib ketish vaqti", fNote: "Baristaga izoh (ixtiyoriy)", send: "Buyurtma berish",
+      times: ["15 daqiqadan keyin", "30 daqiqadan keyin", "45 daqiqadan keyin", "1 soatdan keyin"],
+      eCart: "Avval menyudan biror narsa qoʻshing.", eName: "Iltimos, ismingizni yozing.", ePhone: "Kerak boʻlsa qoʻngʻiroq qilishimiz uchun telefon raqamini yozing.",
+      tgSub: "bot · egasi shunday koʻradi", tgWait: "Buyurtma bering, u egasining Telegramiga qanday kelsa, shu yerda xuddi shunday paydo boʻladi.",
+      tgNote: "Namuna: haqiqiy kafe saytida bu xabarni egasining telefoniga Telegram-bot yetkazadi.",
+      tNew: "Yangi buyurtma", tTotal: "Jami", tPick: "Olib ketish", tName: "Ism", tNote: "Izoh", tAcc: "Qabul qilish", tCall: "Qoʻngʻiroq",
+      ok: n => `Rahmat! ${n} buyurtma baristaga yuborildi. Haqiqiy kafeda hozir sizga tasdiqlash xabari kelardi.`,
+      visitH: "Bizga keling", addr: "Toshkent, Bodom koʻchasi, 12", addrNote: "Metrodan besh daqiqa piyoda. Bepul Wi-Fi, har bir stolda rozetka.",
+      addrDemo: "Bu namunadagi manzil toʻqima. Haqiqiy saytda bu yerda kafe xaritasi boʻladi.",
+      days: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba"], weekend: "9:00 dan 23:00 gacha",
+      foot: "toʻqima kafe", built: "Sayt muallifi", cur: "soʻm" }
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let state = { lang: "en", cat: "coffee", cart: {}, orderNo: 41 };
+  const fmt = n => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " " + T[state.lang].cur;
+  const sum = () => MENU.reduce((s, m) => s + (state.cart[m.id] || 0) * m.p, 0);
+
+  function drawTabs() {
+    const t = T[state.lang];
+    $("tabs").innerHTML = Object.keys(t.cats).map(c =>
+      `<button type="button" data-c="${c}" aria-pressed="${c === state.cat}">${t.cats[c]}</button>`).join("");
+  }
+  function drawItems() {
+    const t = T[state.lang], l = state.lang;
+    $("items").innerHTML = MENU.filter(m => m.cat === state.cat).map(m => {
+      const q = state.cart[m.id] || 0;
+      return `<div class="item"><h3>${m.n[l]}${m.star ? `<span class="star">${t.star}</span>` : ""}</h3><p>${m.d[l]}</p><div class="pr">${fmt(m.p)}</div>
+        <div class="qty">${q ? `<button type="button" class="minus" data-dec="${m.id}" aria-label="${t.remove}: ${m.n[l]}">−</button><span>${q}</span>` : ""}
+        <button type="button" data-inc="${m.id}" aria-label="${t.add}: ${m.n[l]}">+</button></div></div>`;
+    }).join("");
+  }
+  function drawCart() {
+    const l = state.lang, picked = MENU.filter(m => state.cart[m.id]);
+    $("lines").innerHTML = picked.map(m => `<li><span>${state.cart[m.id]} × ${m.n[l]}</span><span>${fmt(state.cart[m.id] * m.p)}</span></li>`).join("");
+    $("empty").hidden = picked.length > 0;
+    $("sum").textContent = fmt(sum());
+    $("count").textContent = picked.reduce((s, m) => s + state.cart[m.id], 0);
+  }
+  function drawTimes() {
+    const sel = $("time"), keep = sel.selectedIndex;
+    sel.innerHTML = T[state.lang].times.map((x, i) => `<option value="${i}">${x}</option>`).join("");
+    sel.selectedIndex = keep > 0 ? keep : 1;
+  }
+  function drawHours() {
+    const t = T[state.lang], today = (new Date().getDay() + 6) % 7;
+    $("hours").innerHTML = t.days.map((d, i) =>
+      `<div class="${i === today ? "today" : ""}"><span>${d}</span><span>${i > 4 ? t.weekend : t.wk}</span></div>`).join("");
+  }
+  function setLang(l) {
+    state.lang = T[l] ? l : "en";
+    const t = T[state.lang];
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+    document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === state.lang)));
+    drawTabs(); drawItems(); drawCart(); drawTimes(); drawHours();
+    if ($("err").textContent) $("err").textContent = "";
+    $("ok").hidden = true;
+    try { localStorage.setItem("lang", state.lang); } catch (e) {}
+    save();
+  }
+  function save() {
+    window.claude?.hot?.snapshot?.(() => ({ ...state, f: { name: $("name").value, phone: $("phone").value, time: $("time").value, note: $("note").value } }));
+  }
+
+  $("tabs").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; state.cat = b.dataset.c; drawTabs(); drawItems(); save(); });
+  $("items").addEventListener("click", e => {
+    const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+    if (inc) state.cart[inc.dataset.inc] = (state.cart[inc.dataset.inc] || 0) + 1;
+    else if (dec) { const id = dec.dataset.dec; state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1); if (!state.cart[id]) delete state.cart[id]; }
+    else return;
+    drawItems(); drawCart(); save();
+  });
+  document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+  ["name", "phone", "time", "note"].forEach(id => $(id).addEventListener("input", save));
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = T[state.lang], l = state.lang;
+    const name = $("name").value.trim(), phone = $("phone").value.trim(), note = $("note").value.trim();
+    const err = !sum() ? t.eCart : !name ? t.eName : phone.replace(/\D/g, "").length < 7 ? t.ePhone : "";
+    $("err").textContent = err;
+    if (err) return;
+    state.orderNo += 1;
+    const no = "#A" + state.orderNo;
+    const lines = MENU.filter(m => state.cart[m.id]).map(m => `${state.cart[m.id]} × ${esc(m.n[l])} — ${fmt(state.cart[m.id] * m.p)}`).join("\n");
+    const msg = `<div class="msg"><b>${t.tNew} ${no}</b>\n${lines}\n\n<b>${t.tTotal}:</b> ${fmt(sum())}\n<b>${t.tPick}:</b> ${esc(t.times[+$("time").value])}\n<b>${t.tName}:</b> ${esc(name)} · ${esc(phone)}${note ? `\n<b>${t.tNote}:</b> ${esc(note)}` : ""}</div><div class="tg-btns"><span>${t.tAcc}</span><span>${t.tCall}</span></div>`;
+    const tg = $("tg");
+    tg.querySelector(".wait")?.remove();
+    tg.insertAdjacentHTML("beforeend", msg);
+    $("ok").hidden = false;
+    $("ok").textContent = t.ok(no);
+    state.cart = {};
+    $("form").reset(); drawTimes(); drawItems(); drawCart(); save();
+  });
+
+  function start(d) {
+    let l = d?.lang;
+    if (!l) { try { l = localStorage.getItem("lang"); } catch (e) {} }
+    if (!T[l]) { const n = (navigator.language || "en").slice(0, 2); l = T[n] ? n : "en"; }
+    if (d?.cart) state = { ...state, cat: d.cat || "coffee", cart: d.cart, orderNo: d.orderNo || 41 };
+    setLang(l);
+    if (d?.f) { $("name").value = d.f.name || ""; $("phone").value = d.f.phone || ""; $("note").value = d.f.note || ""; if (d.f.time) $("time").value = d.f.time; }
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
