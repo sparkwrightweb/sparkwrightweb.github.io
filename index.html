@@ -151,6 +151,7 @@ nav .links a:hover{color:var(--ink)}
 .demo{background:var(--panel);border-radius:12px;padding:22px}
 .demo h3{font-size:21px;margin:10px 0 8px}
 .demo p{margin:0;color:var(--soft)}
+.demo .live{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--red)}
 .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--bg);padding:3px 10px;border-radius:20px}
 </style>
 <section class="band" id="demos">
@@ -233,7 +234,7 @@ nav .links a:hover{color:var(--ink)}
       demoH: "Demo projects",
       demoNote: "Demos built to show my approach. Client work will appear here as it is finished.",
       demos: [
-        ["Website", "Café ordering site", "Menu, opening hours and map, with an order form that arrives in the owner's Telegram."],
+        ["Website", "Café ordering site", "Menu in three languages, a basket and pickup times, with each order arriving in the owner's Telegram.", "https://sparkwrightweb.github.io/cafe.html"],
         ["Website", "Learning centre enrolment", "Courses, teachers and schedule, with an enrolment form that fills a Google Sheet."],
         ["Automation", "Order tracker", "A Google Sheet that lists daily orders, totals the takings and flags unpaid orders."]
       ],
@@ -245,7 +246,7 @@ nav .links a:hover{color:var(--ink)}
       conH: "Tell me about your business",
       conP: "Send a short message about what you sell and who your customers are. I reply within a day with ideas and a fixed price.",
       email: "Email",
-      foot: "Websites, Telegram bots and automations"
+      foot: "Websites, Telegram bots and automations", live: "Open the live demo"
     },
     ru: {
       navServices: "Услуги", navHow: "Как я работаю", navDemos: "Примеры", navQuote: "Узнать цену",
@@ -276,7 +277,7 @@ nav .links a:hover{color:var(--ink)}
       demoH: "Демо-проекты",
       demoNote: "Демо-проекты показывают мой подход. Работы для клиентов появятся здесь по мере готовности.",
       demos: [
-        ["Сайт", "Сайт кафе с заказами", "Меню, часы работы и карта, а заказы приходят владельцу в Telegram."],
+        ["Сайт", "Сайт кафе с заказами", "Меню на трёх языках, корзина и время самовывоза, а каждый заказ приходит владельцу в Telegram.", "https://sparkwrightweb.github.io/cafe.html"],
         ["Сайт", "Запись в учебный центр", "Курсы, преподаватели и расписание, а заявки попадают в Google Таблицу."],
         ["Автоматизация", "Учёт заказов", "Google Таблица со списком заказов за день, суммой выручки и отметкой неоплаченных."]
       ],
@@ -288,7 +289,7 @@ nav .links a:hover{color:var(--ink)}
       conH: "Расскажите о своём бизнесе",
       conP: "Напишите коротко, что вы продаёте и кто ваши клиенты. Я отвечу в течение дня с идеями и точной ценой.",
       email: "Эл. почта",
-      foot: "Сайты, Telegram-боты и автоматизация"
+      foot: "Сайты, Telegram-боты и автоматизация", live: "Открыть демо"
     },
     uz: {
       navServices: "Xizmatlar", navHow: "Qanday ishlayman", navDemos: "Namunalar", navQuote: "Narxni bilish",
@@ -319,7 +320,7 @@ nav .links a:hover{color:var(--ink)}
       demoH: "Namuna loyihalar",
       demoNote: "Namunalar ish uslubimni koʻrsatish uchun yaratilgan. Mijozlar uchun ishlar tayyor boʻlgach shu yerda paydo boʻladi.",
       demos: [
-        ["Sayt", "Buyurtma qabul qiluvchi kafe sayti", "Menyu, ish vaqti va xarita; buyurtmalar egasining Telegramiga keladi."],
+        ["Sayt", "Buyurtma qabul qiluvchi kafe sayti", "Uch tildagi menyu, savat va olib ketish vaqti; har bir buyurtma egasining Telegramiga keladi.", "https://sparkwrightweb.github.io/cafe.html"],
         ["Sayt", "Oʻquv markaziga yozilish", "Kurslar, oʻqituvchilar va jadval; arizalar Google Sheets jadvaliga tushadi."],
         ["Avtomatlashtirish", "Buyurtmalar hisobi", "Kunlik buyurtmalar roʻyxati, tushum yigʻindisi va toʻlanmagan buyurtmalar belgilanadigan Google jadval."]
       ],
@@ -331,7 +332,7 @@ nav .links a:hover{color:var(--ink)}
       conH: "Biznesingiz haqida aytib bering",
       conP: "Nima sotishingiz va mijozlaringiz kimligi haqida qisqacha yozing. Bir kun ichida gʻoyalar va aniq narx bilan javob beraman.",
       email: "Elektron pochta",
-      foot: "Saytlar, Telegram-botlar va avtomatlashtirish"
+      foot: "Saytlar, Telegram-botlar va avtomatlashtirish", live: "Namunani ochish"
     }
   };
 
@@ -347,8 +348,8 @@ nav .links a:hover{color:var(--ink)}
     $("svc").innerHTML = t.svc.map(([n, d, p, m]) =>
       `<div><h3>${n}</h3><p>${d}</p>${t.price(p, m)}</div>`).join("");
     $("steps").innerHTML = t.steps.map(([n, d]) => `<div><b>${n}</b><p>${d}</p></div>`).join("");
-    $("demos-list").innerHTML = t.demos.map(([k, n, d]) =>
-      `<div class="demo"><span class="tag">${k}</span><h3>${n}</h3><p>${d}</p></div>`).join("");
+    $("demos-list").innerHTML = t.demos.map(([k, n, d, u]) =>
+      `<div class="demo"><span class="tag">${k}</span><h3>${n}</h3><p>${d}</p>${u ? `<a class="live" href="${u}">${t.live} →</a>` : ""}</div>`).join("");
     $("why").innerHTML = t.why.map(([n, d]) => `<div><b>${n}</b><p>${d}</p></div>`).join("");
     document.querySelectorAll(".langs button").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.l === l)));
