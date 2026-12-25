@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Barber booking page</title>
+<meta name="claude:search" content="A one-page website for a single barber, in Uzbek and Russian. A customer sees the barber's profile, services, prices, hours and haircuts, picks a service, day and time, and prepares a booking request for Telegram. Cobalt and turquoise with an arched mirror portrait. Also: barbershop landing page, NFC card page, appointment form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1633);--ink:light-dark(#101b3d,#eef3ff);--soft:light-dark(#4a5679,#b3c0e4);--line:light-dark(#b9c4e2,#3a4a7d);--cob:light-dark(#1743a8,#143888);--tq:light-dark(#c4eef0,#17405f);--red:#c9253f;--pick:light-dark(#1743a8,#8fe0e4);--onpick:light-dark(#fff,#0c1633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,"Golos Text",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:22px}
+.w{max-width:1120px;margin:auto;padding:0 max(16px,4vw)}
+section{padding:clamp(36px,6vw,68px) 0}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+.top{background:var(--cob);color:#fff;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px}
+.bar b{font-size:17px}
+.lang{display:flex;border:1px solid #ffffff80;border-radius:12px;overflow:hidden}
+.lang button{min-width:52px;min-height:44px;border:0;background:none;cursor:pointer;font-weight:700}
+.lang [aria-pressed=true]{background:#fff;color:#1743a8}
+.lang button:focus-visible{outline-color:#fff;outline-offset:-5px}
+.hero{display:grid;grid-template-columns:1fr minmax(0,400px);gap:20px 48px;align-items:end;padding-top:26px}
+.say{align-self:center;padding-bottom:32px}
+h1{font-size:clamp(38px,7vw,64px)}
+.say p{font-size:18px;margin:14px 0 0;max-width:34em}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ghost{background:none;border:1px solid #fff}
+.arch{height:clamp(280px,46vw,440px);border:10px solid #e9f0ff;border-bottom:0;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(#78d3da,#d3f4f3)}
+.arch>*{width:100%;height:100%;display:block;object-fit:cover}
+#note{background:var(--tq);font-size:14px;padding:9px 0}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.arch{width:min(78vw,300px);height:290px;margin:auto;order:-1}.say{padding-bottom:28px}}
+</style>
+<header class="top"><div class="w bar"><b id="shop"></b><div class="lang"><button id="l-uz" data-l="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button id="l-ru" data-l="ru" lang="ru" aria-label="Русский">RU</button></div></div>
+<div class="w hero"><div class="say"><h1 id="name"></h1><p id="exp"></p><p id="about"></p><div class="act"><a class="btn" id="cta" href="#book" data-t="cta"></a><a class="btn ghost" id="call"></a></div></div><div class="arch" id="pic"></div></div></header>
+<div id="note" hidden><div class="w" data-t="note"></div></div>
+<style>
+[hidden]{display:none!important}#plist{margin:0 0 26px;max-width:680px}#plist div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:18px}#plist dd{margin:0;font-weight:700;white-space:nowrap}#plist small{display:block;font-size:14px;color:var(--soft)}form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 28px}legend,.lab{font-weight:700;font-size:18px;padding:0;margin-bottom:10px;display:block}
+fieldset label{position:relative;cursor:pointer;display:block}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.box{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;line-height:1.3;text-align:center}
+input:checked+.box{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+input:focus-visible+.box{outline:3px solid var(--red);outline-offset:2px}
+#svc{display:grid;gap:8px}#svc .box{flex-direction:row;justify-content:space-between;gap:14px;text-align:left;padding:12px 16px}#svc small{display:block;font-size:14px}#svc b{white-space:nowrap}
+#days,#times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}#days b{font-size:18px}#days small{font-size:13px}
+.side{background:var(--tq);border-radius:18px;padding:24px;position:sticky;top:16px}
+.side input{width:100%;min-height:50px;border:1px solid var(--soft);border-radius:12px;background:var(--bg);padding:8px 14px;margin:4px 0 14px;font-size:16px}
+#sum{margin:0 0 18px;font-weight:500}.side .btn{width:100%}#err{color:light-dark(#a3122c,#ffb3bf);font-weight:700;margin:10px 0 0}#err:empty{display:none}
+.side p.s{font-size:14px;margin:12px 0 0}
+#out{margin-top:20px;padding-top:18px;border-top:2px dashed var(--soft)}#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:14px;margin:0 0 12px}
+#copy{background:none;border:1px solid var(--ink);color:var(--ink);margin-top:8px}
+@media(max-width:760px){form{grid-template-columns:1fr;gap:4px}.side{position:static}}
+</style>
+<main><section id="book"><div class="w"><h2 data-t="cta"></h2><dl id="plist" hidden></dl><a class="btn" id="bot" target="_blank" rel="noopener" data-t="tgbook" hidden></a><form id="f" novalidate>
+<div><fieldset><legend data-t="service"></legend><div id="svc"></div></fieldset><fieldset><legend data-t="day"></legend><div id="days"></div></fieldset><fieldset><legend data-t="time"></legend><div id="times"></div></fieldset></div>
+<div class="side"><span class="lab" data-t="yours"></span><p id="sum" aria-live="polite"></p><label for="cname" data-t="cname"></label><input id="cname" autocomplete="name" maxlength="60"><label for="cphone" data-t="cphone"></label><input id="cphone" type="tel" autocomplete="tel" maxlength="24" placeholder="+998"><button class="btn" id="go" data-t="go"></button><p id="err" role="alert"></p><p class="s" data-t="wait"></p>
+<div id="out" hidden><p class="lab" id="outh"></p><p id="msg"></p><a class="btn" id="tg" target="_blank" rel="noopener" data-t="tg"></a><button type="button" class="btn" id="copy"></button></div></div>
+</form></div></section>
+<style>
+.work{background:var(--tq)}#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#gal>*{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0;display:block;background:light-dark(#fff,#2a6d86)}
+@media(max-width:640px){#gal{grid-template-columns:1fr 1fr}}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}.find dl{margin:0}.find dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.find dd{margin:0;font-weight:500}.find .now{font-weight:700;color:light-dark(#a3122c,#ffb3bf)}.find p{margin:0 0 14px;font-size:18px}
+@media(max-width:640px){.find{grid-template-columns:1fr}}
+footer{background:var(--cob);color:#fff;padding:22px 0;font-size:15px}
+</style>
+<section class="work"><div class="w"><h2 data-t="work"></h2><div id="gal"></div></div></section>
+<section><div class="w find"><div><h2 data-t="hours"></h2><dl id="hrs"></dl></div><div><h2 data-t="where"></h2><p id="addr"></p><p id="lunch"></p><p><a id="tel2"></a></p><a class="btn" id="map" target="_blank" rel="noopener" data-t="map"></a></div></div></section></main>
+<footer><div class="w" id="foot"></div></footer>
+<script src="config.js"></script>
+<script>
+{
+const B=BARBER,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+uz:{cta:'Navbatga yozilish',call:'Qo‘ng‘iroq qilish',note:'Namuna sahifa: ism, narx, telefon va ish vaqti haqiqiy emas.',service:'Xizmat',day:'Kun',time:'Vaqt',yours:'Sizning yozuvingiz',cname:'Ismingiz',cphone:'Telefon raqamingiz',go:'Davom etish',wait:'Usta tasdiqlagandan keyin navbat band qilingan hisoblanadi.',tgbook:'Telegram orqali yozilish',tg:'Telegramda yuborish',copy:'Matnni nusxalash',copied:'Nusxalandi',nocopy:'Matnni qo‘lda belgilab nusxalang',ready:'Xabar tayyor. Uni ustaga yuboring:',demoReady:'Usta shunday xabar oladi:',work:'Soch turmaklari',hours:'Ish vaqti',where:'Manzil va aloqa',map:'Xaritada ochish',off:'Dam olish',lunch:'Tanaffus',exp:n=>n+' yillik tajriba',min:'daqiqa',sum:'so‘m',none:'Bu kunga bo‘sh vaqt qolmadi. Boshqa kunni tanlang.',pick:'Kun va vaqtni tanlang.',e1:'Vaqtni tanlang.',e2:'Ismingizni yozing.',e3:'Telefon raqamini to‘liq yozing.',hi:'Assalomu alaykum! Navbatga yozilmoqchiman.',today:'Bugun',wd:['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'],ws:['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'],mo:['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],ms:['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'],date:(d,m)=>d+'-'+m},
+ru:{cta:'Записаться',call:'Позвонить',note:'Это образец: имя, цены, телефон и график не настоящие.',service:'Услуга',day:'День',time:'Время',yours:'Ваша запись',cname:'Ваше имя',cphone:'Ваш телефон',go:'Продолжить',wait:'Запись считается принятой после подтверждения мастера.',tgbook:'Записаться в Telegram',tg:'Отправить в Telegram',copy:'Скопировать текст',copied:'Скопировано',nocopy:'Выделите и скопируйте текст вручную',ready:'Сообщение готово. Отправьте его мастеру:',demoReady:'Мастер получит такое сообщение:',work:'Стрижки',hours:'График работы',where:'Адрес и контакты',map:'Открыть на карте',off:'Выходной',lunch:'Перерыв',exp:n=>{const a=n%10,b=n%100;return 'Опыт: '+n+' '+(a==1&&b!=11?'год':a>1&&a<5&&(b<12||b>14)?'года':'лет')},min:'мин',sum:'сум',none:'На этот день свободного времени нет. Выберите другой день.',pick:'Выберите день и время.',e1:'Выберите время.',e2:'Напишите ваше имя.',e3:'Напишите номер телефона полностью.',hi:'Здравствуйте! Хочу записаться.',today:'Сегодня',wd:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],ws:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],mo:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],ms:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],date:(d,m)=>d+' '+m}};
+const S={l:'uz',s:0,d:'',t:''};try{if(localStorage.lang=='ru')S.l='ru'}catch{}
+const mins=x=>{const[a,b]=x.split(':');return a*60+ +b},hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d)};
+function slots(k){const len=B.services[S.s].min,n=new Date,now=k==key(n)?n.getHours()*60+n.getMinutes()+15:0,r=[],[a,b]=B.lunch.length?B.lunch.map(mins):[0,0];
+ for(let m=mins(B.from);m+len<=mins(B.to);m+=30)if(m>=now&&(m+len<=a||m>=b))r.push(hm(m));return r}
+function dates(){const r=[],n=new Date;for(let i=0;i<=B.daysAhead;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),k=key(d);if(B.days.includes(d.getDay())&&!B.off.includes(k)&&(i||slots(k).length))r.push(k)}return r}
+const HAIR={
+part:'<path d="M60 92Q50 36 96 30Q150 26 141 92Q136 68 118 63Q92 66 76 56Q66 68 60 92Z"/>',
+crop:'<path d="M63 84Q56 38 100 34Q144 38 137 84L130 73 121 79 112 72 102 79 92 72 82 79 72 73Z"/>',
+quiff:'<path d="M64 82Q50 42 76 32Q106 6 138 28Q152 48 136 82Q130 62 104 61Q80 62 64 82Z"/>',
+curls:[[70,62],[74,46],[88,36],[104,32],[120,37],[131,49],[133,64],[86,54],[102,50],[117,55]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="13"/>`).join('')};
+const head=(st,h,sk,bd,coat)=>`<svg viewBox="20 6 160 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="${coat}" d="M18 210Q22 176 78 166L122 166Q178 176 182 210Z"/><path fill="${sk}" d="M82 140H118V168Q100 188 82 168Z"/><path fill="#00000026" d="M82 152Q104 172 118 150V162Q100 176 82 164Z"/><path fill="#fff" d="M80 164L100 184 88 198 70 170ZM120 164L100 184 112 198 130 170Z"/><g fill="${sk}"><ellipse cx="60" cy="104" rx="8" ry="12"/><ellipse cx="140" cy="104" rx="8" ry="12"/><path d="M61 86Q60 58 100 54Q140 58 139 86V116Q136 160 100 164Q64 160 61 116Z"/></g><path fill="#00000014" d="M112 55Q140 60 139 86V116Q136 160 100 164Q128 146 124 100Z"/><path fill="${h}" opacity=".6" d="M60 100V80Q62 62 78 58L73 82Q67 88 66 104ZM140 100V80Q138 62 122 58L127 82Q133 88 134 104Z"/>${bd?`<path fill="${h}" d="M61 104Q58 164 100 170Q142 164 139 104Q136 130 120 129Q100 122 80 129Q64 130 61 104Z"/>`:''}<g fill="${h}">${HAIR[st]}</g><g fill="none" stroke="${h}" stroke-width="4" stroke-linecap="round"><path d="M75 91Q83 86 91 91M109 91Q117 86 125 91"/></g><g fill="#1a1a24"><circle cx="84" cy="102" r="3.6"/><circle cx="116" cy="102" r="3.6"/></g><path d="M100 102L96 119H103" fill="none" stroke="#00000045" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 139Q100 147 111 139" fill="none" stroke="${bd?'#e39a8c':'#8c3f36'}" stroke-width="4" stroke-linecap="round"/></svg>`;
+const img=(u,a)=>`<img src="${esc(u)}" alt="${esc(a)}">`;
+function times(){const t=T[S.l],r=S.d?slots(S.d):[];if(!r.includes(S.t))S.t='';
+ $('times').innerHTML=r.map(x=>`<label><input type="radio" name="t" value="${x}"${x==S.t?' checked':''}><span class="box">${x}</span></label>`).join('');
+ if(!r.length)$('times').textContent=t.none;sum()}
+const full=()=>{const t=T[S.l],d=parse(S.d);return t.wd[d.getDay()]+', '+t.date(d.getDate(),t.mo[d.getMonth()])};
+function sum(){const t=T[S.l],v=B.services[S.s];$('sum').textContent=v[S.l]+', '+money(v.price)+' '+t.sum+'. '+(S.d&&S.t?full()+', '+S.t+'.':t.pick);$('out').hidden=true;$('err').textContent=''}
+function draw(){const t=T[S.l],L=S.l,ds=dates();document.documentElement.lang=L;
+ document.title=B.name[L]+' | '+B.shop;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.l==L));
+ $('shop').textContent=B.shop;$('name').textContent=B.name[L];$('exp').textContent=t.exp(B.years);$('about').textContent=B.about[L];
+ $('note').hidden=!B.demo;$('copy').textContent=t.copy;$('call').textContent=t.call;$('tel2').textContent=B.phone;
+ for(const i of['call','tel2'])$(i).href='tel:'+B.phone.replace(/[^+\d]/g,'');
+ $('pic').innerHTML=B.photo?img(B.photo,B.name[L]):head(...[['part','#2a1c17','#e2ae85',1],['crop','#17181d','#d99f75',0],['quiff','#4a2c1c','#ecbd97',1],['curls','#231815','#cf946b',0]][(B.drawing||1)-1],'#142b66').replace('20 6 160 200','8 -2 184 208');
+ $('gal').innerHTML=B.gallery.length?B.gallery.map(u=>img(u,t.work)).join(''):head('crop','#17181d','#d99f75',0,'#1743a8')+head('quiff','#5a3420','#ecbd97',1,'#c9253f')+head('curls','#231815','#cf946b',0,'#1743a8')+head('part','#3a2519','#e8b48c',0,'#c9253f');
+ $('svc').innerHTML=B.services.map((v,i)=>`<label><input type="radio" name="s" value="${i}"${i==S.s?' checked':''}><span class="box"><span>${esc(v[L])}<small>${v.min} ${t.min}</small></span><b>${money(v.price)} ${t.sum}</b></span></label>`).join('');
+ if(!ds.includes(S.d))S.d=ds[0]||'';
+ $('days').innerHTML=ds.map(k=>{const d=parse(k);return `<label><input type="radio" name="d" value="${k}"${k==S.d?' checked':''}><span class="box"><small>${k==key(new Date)?t.today:t.ws[d.getDay()]}</small><b>${d.getDate()}</b><small>${t.ms[d.getMonth()]}</small></span></label>`}).join('');
+ $('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div${i==new Date().getDay()?' class="now"':''}><dt>${t.wd[i]}</dt><dd>${B.days.includes(i)?esc(B.from+' – '+B.to):t.off}</dd></div>`).join('');
+ $('addr').textContent=B.shop+', '+B.address[L];$('lunch').textContent=B.lunch.length?t.lunch+': '+B.lunch.join(' – '):'';
+ $('map').hidden=!B.map;$('map').style.display=B.map?'':'none';if(B.map)$('map').href=B.map;
+ $('bot').hidden=!B.bot;$('f').hidden=!!B.bot;$('plist').hidden=!B.bot;if(B.bot){$('bot').href=$('cta').href=B.bot;$('cta').target='_blank';$('cta').rel='noopener';$('plist').innerHTML=B.services.map(v=>`<div><dt>${esc(v[L])}<small>${v.min} ${t.min}</small></dt><dd>${money(v.price)} ${t.sum}</dd></div>`).join('')}
+ $('foot').textContent=B.name[L]+', '+B.shop;times()}
+document.querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>{S.l=e.dataset.l;try{localStorage.lang=S.l}catch{}draw()});
+$('f').addEventListener('change',e=>{const n=e.target.name,v=e.target.value;if(n=='s'){S.s=+v;times()}if(n=='d'){S.d=v;times()}if(n=='t'){S.t=v;sum()}});
+$('f').addEventListener('input',e=>{if(!e.target.name)$('out').hidden=true});
+$('f').addEventListener('submit',e=>{e.preventDefault();const t=T[S.l],n=$('cname').value.trim(),p=$('cphone').value.trim();
+ const bad=!S.t||!slots(S.d).includes(S.t)?[t.e1]:!n?[t.e2,'cname']:p.replace(/\D/g,'').length<9?[t.e3,'cphone']:0;
+ $('err').textContent=bad?bad[0]:'';if(bad){$('out').hidden=true;if(bad[1])$(bad[1]).focus();return}
+ const v=B.services[S.s],m=[t.hi,'',t.service+': '+v[S.l]+' ('+money(v.price)+' '+t.sum+')',t.day+': '+full(),t.time+': '+S.t,(S.l=='uz'?'Ism':'Имя')+': '+n,(S.l=='uz'?'Telefon':'Телефон')+': '+p].join('\n');
+ $('msg').textContent=m;$('outh').textContent=B.telegram?t.ready:t.demoReady;$('tg').style.display=B.telegram?'':'none';
+ if(B.telegram)$('tg').href='https://t.me/'+encodeURIComponent(B.telegram.replace('@',''))+'?text='+encodeURIComponent(m);
+ $('copy').textContent=t.copy;$('out').hidden=false;$('out').scrollIntoView({block:'nearest'})});
+$('copy').onclick=async()=>{const t=T[S.l];try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent=t.copied}catch{$('copy').textContent=t.nocopy}};
+const hot=window.claude?.hot;hot?.snapshot(()=>({...S,n:$('cname').value,p:$('cphone').value}));
+const start=d=>{if(d&&d.l){S.l=d.l;S.s=B.services[d.s]?d.s:0;S.d=d.d;S.t=d.t;$('cname').value=d.n||'';$('cphone').value=d.p||''}draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
